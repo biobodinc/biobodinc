@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BPlayzGamezYT</title>
+  <meta name="description" content="Where games happen. Watch streams and videos from BPlayzGamezYT: Minecraft, FNaF, Roblox, Wobbly Life, Fortnite and more.">
+  <meta name="theme-color" content="#11191d">
+  <link rel="icon" type="image/svg+xml" href="/bplayzgamezyt/nuggie.svg">
+  <link rel="preload" href="/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* The page is a TV with a channel guide under it. Its colors run pink to cyan,
+       like the banner on the YouTube channel. Nothing here touches the other pages. */
+    @font-face { font-family: 'Bagel Fat One'; src: url('/fonts/bagel-fat-one.woff2') format('woff2'); font-display: swap; }
+    @font-face { font-family: 'Sofia Sans Semi Condensed'; src: url('/fonts/sofia-sans-semi-condensed.woff2') format('woff2'); font-weight: 1 1000; font-display: swap; }
+
+    :root {
+      color-scheme: dark;
+      --page: #11191d; --set: #1e2a30; --text: #f3f8fa; --soft: #b0c1c9; --ink: #0c1215;
+      --pink: #ff5fd2; --orchid: #ea88f2; --lilac: #c6a4ff; --peri: #9fbbff; --sky: #74d4ff; --cyan: #4feef2; --gold: #ffbf47;
+      --c: var(--lilac);
+      --side: max(clamp(16px, 4vw, 48px), env(safe-area-inset-left), env(safe-area-inset-right));
+      --fat: 'Bagel Fat One', 'Arial Black', sans-serif;
+    }
+    .pink { --c: var(--pink); } .orchid { --c: var(--orchid); } .lilac { --c: var(--lilac); }
+    .peri { --c: var(--peri); } .sky { --c: var(--sky); } .cyan { --c: var(--cyan); } .gold { --c: var(--gold); }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    html, body { background: var(--page); }
+    body { color: var(--text); font: 500 1.125rem/1.45 'Sofia Sans Semi Condensed', 'Arial Narrow', system-ui, sans-serif; overflow-x: clip; }
+    a { color: inherit; }
+    ul { list-style: none; }
+    button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+    :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    h2 { font: 400 clamp(2rem, 1.4rem + 2.4vw, 3.25rem)/1.05 var(--fat); text-wrap: balance; }
+
+    .wrap { max-width: 84rem; margin-inline: auto; padding-inline: var(--side); }
+
+    /* Top links */
+    .top { display: flex; align-items: center; gap: clamp(12px, 3vw, 28px); padding-block: 10px; }
+    .top a { padding-block: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .top a:first-child { margin-right: auto; }
+    .top a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    /* The TV */
+    .tv { border-radius: 20px; overflow: hidden; background: var(--set); scroll-margin-top: 12px; }
+    .screen { position: relative; container-type: size; aspect-ratio: 1; background: #000; overflow: hidden; }
+    .playing .screen { aspect-ratio: 16 / 9; }
+    .screen iframe, .snow { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .snow { image-rendering: pixelated; }
+
+    /* What the TV shows before anything plays */
+    .ident { position: absolute; inset: 0; display: flex; flex-direction: column; color: var(--ink); }
+    .bars { position: absolute; inset: 0; display: flex; }
+    .bars i { flex: 1; background: var(--c); animation: bars 24s infinite; }
+    .bars i:nth-child(2) { animation-delay: -4s; } .bars i:nth-child(3) { animation-delay: -8s; }
+    .bars i:nth-child(4) { animation-delay: -12s; } .bars i:nth-child(5) { animation-delay: -16s; } .bars i:nth-child(6) { animation-delay: -20s; }
+    @keyframes bars {
+      0%, 14% { background: var(--pink); } 16.6%, 31% { background: var(--orchid); }
+      33.3%, 47% { background: var(--lilac); } 50%, 64% { background: var(--peri); }
+      66.6%, 81% { background: var(--sky); } 83.3%, 97% { background: var(--cyan); } 100% { background: var(--pink); }
+    }
+    .ident h1 { position: relative; margin: auto 0; padding-inline: 5cqw; font: 400 min(20.5cqw, 38cqh)/.86 var(--fat); letter-spacing: -.02em; }
+    .ident h1 span { display: block; }
+    .ident div:last-child { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 5cqw; background: var(--ink); color: var(--text); }
+    .ident p { font-size: clamp(1.25rem, 3cqw, 1.75rem); font-weight: 700; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 22px; border-radius: 8px; background: var(--text); color: var(--ink); font-weight: 800; text-decoration: none; }
+    .btn:hover { background: var(--gold); }
+    .btn svg { width: 14px; height: 16px; fill: currentColor; }
+
+    /* The strip under the screen */
+    .panel { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 8px; padding: 10px; background: var(--c); color: var(--ink); transition: background .3s; }
+    .panel button { min-width: 64px; min-height: 48px; border-radius: 8px; background: var(--ink); color: var(--text); font-weight: 800; }
+    .panel button:hover { background: #2b3a42; }
+    .panel :focus-visible { outline-color: var(--ink); }
+    .now { padding-inline: 8px; line-height: 1.2; min-width: 0; }
+    .now b { display: block; font-weight: 800; }
+    .now span { font-weight: 600; }
+    .panel a { grid-column: 1 / -1; padding: 8px; font-weight: 800; text-underline-offset: 3px; }
+
+    /* The guide */
+    .guide { padding-top: clamp(48px, 7vw, 88px); }
+    .guide > p { max-width: 38rem; margin: 10px 0 28px; color: var(--soft); }
+    .row { margin-bottom: 22px; }
+    .row h3 { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; font-size: 1.25rem; font-weight: 800; line-height: 1.1; }
+    .row h3 b { color: var(--c); font: 400 1.75rem/1 var(--fat); }
+    .lane { display: flex; gap: 4px; margin-inline: calc(-1 * var(--side)); padding: 4px var(--side); overflow-x: auto; scrollbar-width: none; }
+    .lane::-webkit-scrollbar { display: none; }
+    .lane li { flex: none; width: max(10.5rem, calc(var(--h) * 4.4rem)); }
+    .show { position: relative; display: flex; flex-direction: column; height: 100%; border-radius: 6px; overflow: hidden; background: var(--c); color: var(--ink); text-decoration: none; }
+    .show img { display: block; width: 100%; height: 96px; object-fit: cover; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.1) brightness(1.35); }
+    .show strong { padding: 8px 10px 2px; font-weight: 800; font-size: 1.0625rem; line-height: 1.15; overflow-wrap: break-word; }
+    .show small { margin-top: auto; padding: 4px 10px 9px; font-size: 1rem; font-weight: 600; }
+    .show:hover img, .show.on img { mix-blend-mode: normal; filter: none; }
+    .show.on { background: #fff; }
+    .show.on::after { content: 'On now'; position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 4px; background: var(--ink); color: #fff; font-weight: 800; font-size: .9375rem; }
+    .show:focus-visible { outline-offset: 0; }
+
+    /* About */
+    .about { display: grid; gap: 28px 64px; padding-block: clamp(56px, 8vw, 104px); }
+    .about h2 { margin-bottom: 16px; }
+    .about p { max-width: 36rem; font-size: 1.25rem; }
+    .about p + p { margin-top: 14px; color: var(--soft); }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 14px 24px; align-content: start; }
+    dt { color: var(--sky); font-weight: 800; white-space: nowrap; }
+
+    /* Subscribe */
+    .sub { background: var(--gold); color: var(--ink); }
+    .sub .wrap { display: grid; justify-items: start; gap: 22px; padding-block: clamp(40px, 6vw, 72px); }
+    .sub h2 { font-size: clamp(2.75rem, 1.4rem + 6vw, 6.5rem); line-height: .92; }
+    .sub img { width: clamp(150px, 26vw, 330px); height: auto; }
+    .sub .btn { background: var(--ink); color: var(--text); font-size: 1.25rem; }
+    .sub .btn:hover { background: #2b3a42; }
+    .sub :focus-visible { outline-color: var(--ink); }
+    .sub:has(.btn:hover) img, .sub:has(.btn:focus-visible) img { animation: wiggle .5s; }
+    @keyframes wiggle { 25% { transform: translateY(-14px) rotate(-7deg); } 55% { transform: translateY(0) rotate(5deg); } 75% { transform: translateY(-5px) rotate(-2deg); } }
+
+    footer { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-block: 28px max(28px, env(safe-area-inset-bottom)); color: var(--soft); }
+    footer span { margin-right: auto; }
+    footer a { font-weight: 700; color: var(--text); text-underline-offset: 3px; }
+
+    @media (min-width: 700px) {
+      .screen, .playing .screen { aspect-ratio: auto; height: clamp(340px, min(52vw, 100svh - 11.5rem), 760px); }
+      .panel { grid-template-columns: auto auto 1fr auto; }
+      .panel a { grid-column: auto; padding-inline: 14px; }
+      .about { grid-template-columns: 3fr 2fr; }
+      .sub .wrap { grid-template-columns: 1fr auto; align-items: center; }
+      .sub img { grid-column: 2; grid-row: 1 / 3; }
+      .sub h2 { align-self: end; } .sub .btn { align-self: start; }
+    }
+    @media (min-width: 1100px) {
+      .row { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 16px; margin-bottom: 6px; }
+      .row h3 { flex-direction: column; gap: 4px; margin: 8px 0 0; }
+      .row h3 b { font-size: 2.5rem; }
+      .lane { margin: 0; padding: 2px; }
+      .lane li { flex: var(--h) 1 0; min-width: 8.25rem; width: auto; }
+      .show img { height: 104px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .bars i:nth-child(1) { background: var(--pink); } .bars i:nth-child(2) { background: var(--orchid); } .bars i:nth-child(3) { background: var(--lilac); }
+      .bars i:nth-child(4) { background: var(--peri); } .bars i:nth-child(5) { background: var(--sky); } .bars i:nth-child(6) { background: var(--cyan); }
+    }
+  </style>
+</head>
+<body>
+  <header class="top wrap">
+    <a href="/"><span aria-hidden="true">←</span> biobod.net</a>
+    <a href="#guide">Guide</a>
+    <a href="#about">About</a>
+    <a href="https://www.youtube.com/@BPlayzGamezYT">YouTube</a>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="tv" id="tv" aria-label="TV">
+        <div class="screen" id="screen">
+          <div class="ident" id="ident">
+            <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <h1 aria-label="BPlayzGamezYT"><span>BPlayz</span><span>GamezYT</span></h1>
+            <div>
+              <p>Where games happen</p>
+              <a class="btn" id="play" href="https://www.youtube.com/@BPlayzGamezYT"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z"/></svg>Play the newest video</a>
+            </div>
+          </div>
+        </div>
+        <div class="panel lilac" id="panel">
+          <button type="button" id="down" aria-label="Channel down">CH −</button>
+          <button type="button" id="up" aria-label="Channel up">CH +</button>
+          <p class="now" id="now" aria-live="polite"><b>Channel 1</b><span>The newest upload, whatever it is</span></p>
+          <a id="open" href="https://www.youtube.com/@BPlayzGamezYT">Open on YouTube</a>
+        </div>
+      </section>
+
+      <!-- To add a video, copy one <li> line. Change the id in all three places, the title and the time.
+           --h is the length in hours, which sets how wide the block is. -->
+      <section class="guide" id="guide">
+        <h2>What’s on</h2>
+        <p>Pick a stream or video and it plays on the TV up top. The wider the block, the longer the stream.</p>
+      <div class="row pink">
+        <h3><b>2</b> <span>Minecraft</span></h3>
+        <ul class="lane">
+          <li style="--h:0.52"><a class="show" href="https://www.youtube.com/watch?v=rwrT4O_HvyU" data-id="rwrT4O_HvyU"><img src="https://i.ytimg.com/vi/rwrT4O_HvyU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>The best Minecraft PVPer vs. the most dangerous mobs in Minecraft</strong><small>31m</small></a></li>
+          <li style="--h:3.7"><a class="show" href="https://www.youtube.com/watch?v=194FNZLOnEc" data-id="194FNZLOnEc"><img src="https://i.ytimg.com/vi/194FNZLOnEc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Minecraft hardcore EP1</strong><small>3h 42m</small></a></li>
+          <li style="--h:1.23"><a class="show" href="https://www.youtube.com/watch?v=zkTd-0qtnPU" data-id="zkTd-0qtnPU"><img src="https://i.ytimg.com/vi/zkTd-0qtnPU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>The best kind of Minecraft! | Minecraft: Console Edition</strong><small>1h 14m</small></a></li>
+          <li style="--h:2.58"><a class="show" href="https://www.youtube.com/watch?v=ES3qM6OAR8I" data-id="ES3qM6OAR8I"><img src="https://i.ytimg.com/vi/ES3qM6OAR8I/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Minecraft Server Minigames</strong><small>2h 35m</small></a></li>
+          <li style="--h:4.58"><a class="show" href="https://www.youtube.com/watch?v=Y0A3aW8svIY" data-id="Y0A3aW8svIY"><img src="https://i.ytimg.com/vi/Y0A3aW8svIY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Minecraft chill</strong><small>4h 35m</small></a></li>
+        </ul>
+      </div>
+      <div class="row orchid">
+        <h3><b>3</b> <span>FNaF: Secret of the Mimic</span></h3>
+        <ul class="lane">
+          <li style="--h:1.13"><a class="show" href="https://www.youtube.com/watch?v=cIYiSfx7ydE" data-id="cIYiSfx7ydE"><img src="https://i.ytimg.com/vi/cIYiSfx7ydE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Five Nights at Freddy's Secret of the Mimic part 1(epilepsy)</strong><small>1h 8m</small></a></li>
+          <li style="--h:2.27"><a class="show" href="https://www.youtube.com/watch?v=51wVx7BBiF4" data-id="51wVx7BBiF4"><img src="https://i.ytimg.com/vi/51wVx7BBiF4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Five nights at Freddy's secret of the mimic is scary!</strong><small>2h 16m</small></a></li>
+          <li style="--h:3.03"><a class="show" href="https://www.youtube.com/watch?v=OgfPxPW4Jlk" data-id="OgfPxPW4Jlk"><img src="https://i.ytimg.com/vi/OgfPxPW4Jlk/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>This dark part is scary | FNaF Secret of the mimic pt 2.5</strong><small>3h 2m</small></a></li>
+          <li style="--h:5.02"><a class="show" href="https://www.youtube.com/watch?v=HgZGdRtNt9E" data-id="HgZGdRtNt9E"><img src="https://i.ytimg.com/vi/HgZGdRtNt9E/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>This is the hardest ending in Fnaf Secret of the mimic | Moon ending ep1</strong><small>5h 1m</small></a></li>
+          <li style="--h:1.8"><a class="show" href="https://www.youtube.com/watch?v=VFz1mbX5uI0" data-id="VFz1mbX5uI0"><img src="https://i.ytimg.com/vi/VFz1mbX5uI0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>This just got even more annoying | FNaF Secret of the Mimic Moon ending ep2</strong><small>1h 48m</small></a></li>
+        </ul>
+      </div>
+      <div class="row lilac">
+        <h3><b>4</b> <span>Roblox</span></h3>
+        <ul class="lane">
+          <li style="--h:4.37"><a class="show" href="https://www.youtube.com/watch?v=iGOAf7zJcXs" data-id="iGOAf7zJcXs"><img src="https://i.ytimg.com/vi/iGOAf7zJcXs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>This game is TERRIFYING | Roblox</strong><small>4h 22m</small></a></li>
+          <li style="--h:1.2"><a class="show" href="https://www.youtube.com/watch?v=9APSrEapCR8" data-id="9APSrEapCR8"><img src="https://i.ytimg.com/vi/9APSrEapCR8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Roblox horror, why did we do this i need new pants.</strong><small>1h 12m</small></a></li>
+          <li style="--h:3.98"><a class="show" href="https://www.youtube.com/watch?v=AaDmJgo8XSM" data-id="AaDmJgo8XSM"><img src="https://i.ytimg.com/vi/AaDmJgo8XSM/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>99 Nights in the Forest</strong><small>3h 59m</small></a></li>
+          <li style="--h:1.45"><a class="show" href="https://www.youtube.com/watch?v=qfYyjQcQ6xw" data-id="qfYyjQcQ6xw"><img src="https://i.ytimg.com/vi/qfYyjQcQ6xw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Squid games in roblox</strong><small>1h 27m</small></a></li>
+          <li style="--h:3.4"><a class="show" href="https://www.youtube.com/watch?v=Nid61nuRygk" data-id="Nid61nuRygk"><img src="https://i.ytimg.com/vi/Nid61nuRygk/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Roblox Horror Games</strong><small>3h 24m</small></a></li>
+        </ul>
+      </div>
+      <div class="row peri">
+        <h3><b>5</b> <span>Wobbly Life</span></h3>
+        <ul class="lane">
+          <li style="--h:3.92"><a class="show" href="https://www.youtube.com/watch?v=aAXdYS-b9NI" data-id="aAXdYS-b9NI"><img src="https://i.ytimg.com/vi/aAXdYS-b9NI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Wobbly Life Just Went Intergalactic!</strong><small>3h 55m</small></a></li>
+          <li style="--h:1.85"><a class="show" href="https://www.youtube.com/watch?v=p7szES_s0pM" data-id="p7szES_s0pM"><img src="https://i.ytimg.com/vi/p7szES_s0pM/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Wobbly life</strong><small>1h 51m</small></a></li>
+          <li style="--h:2.05"><a class="show" href="https://www.youtube.com/watch?v=LPeLHp_A430" data-id="LPeLHp_A430"><img src="https://i.ytimg.com/vi/LPeLHp_A430/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Wobbly life day 2</strong><small>2h 3m</small></a></li>
+          <li style="--h:0.95"><a class="show" href="https://www.youtube.com/watch?v=wv4nGYqRJLo" data-id="wv4nGYqRJLo"><img src="https://i.ytimg.com/vi/wv4nGYqRJLo/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Wobbly Life episode I don't know</strong><small>57m</small></a></li>
+          <li style="--h:2.08"><a class="show" href="https://www.youtube.com/watch?v=sayur7UDH64" data-id="sayur7UDH64"><img src="https://i.ytimg.com/vi/sayur7UDH64/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Wobbly Life episode I don't know again</strong><small>2h 5m</small></a></li>
+        </ul>
+      </div>
+      <div class="row sky">
+        <h3><b>6</b> <span>Fortnite</span></h3>
+        <ul class="lane">
+          <li style="--h:2.45"><a class="show" href="https://www.youtube.com/watch?v=Me5dMHXYtNY" data-id="Me5dMHXYtNY"><img src="https://i.ytimg.com/vi/Me5dMHXYtNY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Fortnite because the cash cup didn’t work</strong><small>2h 27m</small></a></li>
+          <li style="--h:3.58"><a class="show" href="https://www.youtube.com/watch?v=yN6CN2C0fS0" data-id="yN6CN2C0fS0"><img src="https://i.ytimg.com/vi/yN6CN2C0fS0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>fortnite practice before the july 18th cup with chill tunes</strong><small>3h 35m</small></a></li>
+          <li style="--h:1.57"><a class="show" href="https://www.youtube.com/watch?v=TJmApw5ubUU" data-id="TJmApw5ubUU"><img src="https://i.ytimg.com/vi/TJmApw5ubUU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Fortnite live</strong><small>1h 34m</small></a></li>
+          <li style="--h:1.25"><a class="show" href="https://www.youtube.com/watch?v=uAnY0nA03Wk" data-id="uAnY0nA03Wk"><img src="https://i.ytimg.com/vi/uAnY0nA03Wk/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Fritnit</strong><small>1h 15m</small></a></li>
+        </ul>
+      </div>
+      <div class="row cyan">
+        <h3><b>7</b> <span>Everything else</span></h3>
+        <ul class="lane">
+          <li style="--h:2.18"><a class="show" href="https://www.youtube.com/watch?v=nMd5WQ8XoQc" data-id="nMd5WQ8XoQc"><img src="https://i.ytimg.com/vi/nMd5WQ8XoQc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>This game is ADORABLE! | Light up the town</strong><small>2h 11m</small></a></li>
+          <li style="--h:1.53"><a class="show" href="https://www.youtube.com/watch?v=cPuBoNKet3s" data-id="cPuBoNKet3s"><img src="https://i.ytimg.com/vi/cPuBoNKet3s/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>These indie games were so much fun! | indie games</strong><small>1h 32m</small></a></li>
+          <li style="--h:0.98"><a class="show" href="https://www.youtube.com/watch?v=V5vBNMiMyqY" data-id="V5vBNMiMyqY"><img src="https://i.ytimg.com/vi/V5vBNMiMyqY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Apex Legends</strong><small>59m</small></a></li>
+          <li style="--h:0.68"><a class="show" href="https://www.youtube.com/watch?v=mUV72nM1o4U" data-id="mUV72nM1o4U"><img src="https://i.ytimg.com/vi/mUV72nM1o4U/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>playing optical media on the wii for some reason</strong><small>41m</small></a></li>
+          <li style="--h:0.37"><a class="show" href="https://www.youtube.com/watch?v=g_v-ZCxSHY4" data-id="g_v-ZCxSHY4"><img src="https://i.ytimg.com/vi/g_v-ZCxSHY4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>These robots won't leave me alone | Vacation Simulator</strong><small>22m</small></a></li>
+          <li style="--h:0.32"><a class="show" href="https://www.youtube.com/watch?v=Xbvmy-Bm2ts" data-id="Xbvmy-Bm2ts"><img src="https://i.ytimg.com/vi/Xbvmy-Bm2ts/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Lego 2K Drive</strong><small>19m</small></a></li>
+        </ul>
+      </div>
+      <div class="row gold">
+        <h3><b>8</b> <span>Not games</span></h3>
+        <ul class="lane">
+          <li style="--h:0.1"><a class="show" href="https://www.youtube.com/watch?v=p-UHnreNoew" data-id="p-UHnreNoew"><img src="https://i.ytimg.com/vi/p-UHnreNoew/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Cute bird dancing</strong><small>Short</small></a></li>
+          <li style="--h:0.1"><a class="show" href="https://www.youtube.com/watch?v=_GFi9HYOmx8" data-id="_GFi9HYOmx8"><img src="https://i.ytimg.com/vi/_GFi9HYOmx8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Birds dancing pt 2</strong><small>Short</small></a></li>
+          <li style="--h:0.1"><a class="show" href="https://www.youtube.com/watch?v=F7aVWyA6gbQ" data-id="F7aVWyA6gbQ"><img src="https://i.ytimg.com/vi/F7aVWyA6gbQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Bird dance pt 3</strong><small>Short</small></a></li>
+          <li style="--h:0.1"><a class="show" href="https://www.youtube.com/watch?v=swIElNTrWTs" data-id="swIElNTrWTs"><img src="https://i.ytimg.com/vi/swIElNTrWTs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Bird dancing/<wbr>singing Gettysburg address</strong><small>3m</small></a></li>
+          <li style="--h:0.1"><a class="show" href="https://www.youtube.com/watch?v=D75_pPVCiuU" data-id="D75_pPVCiuU"><img src="https://i.ytimg.com/vi/D75_pPVCiuU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Funny puppet Harry Potter skit</strong><small>1m</small></a></li>
+        </ul>
+      </div>
+      </section>
+
+      <section class="about" id="about">
+        <div>
+          <h2>Hey, I’m BPlayzGamezYT</h2>
+          <p>I play whatever I’m into at the time. No script and no fake energy. If I think a game is mid, I’ll say it. If it slaps, you’ll know.</p>
+          <p>I’m not trying to be the biggest channel on YouTube. I want a real community of people who love gaming, and every sub and every view matters to me more than the numbers suggest.</p>
+        </div>
+        <dl>
+          <dt>July 9, 2021</dt><dd>Started the channel</dd>
+          <dt>2022 to 2023</dt><dd>Passed 100 videos</dd>
+          <dt>2023 to 2024</dt><dd>Joined <a href="/">Biobod.net</a></dd>
+          <dt>Now</dt><dd>Over 180 videos and still going</dd>
+        </dl>
+      </section>
+    </div>
+
+    <section class="sub">
+      <div class="wrap">
+        <h2>Subscribe for a nuggie</h2>
+        <a class="btn" href="https://www.youtube.com/@BPlayzGamezYT?sub_confirmation=1">Subscribe on YouTube</a>
+        <img src="/bplayzgamezyt/nuggie.svg" alt="A golden chicken nugget" width="240" height="200">
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>BPlayzGamezYT is part of Biobod.net</span>
+    <a href="/form?project=BPlayzGamezYT">Contact</a>
+    <a href="/">biobod.net</a>
+  </footer>
+
+  <script>
+    // Every video is a normal YouTube link. This script plays it on the TV instead.
+    // Channel 1 is YouTube's own list of the channel's uploads, so it always starts with the newest one.
+    const UPLOADS = 'UUGD6cJBGLjVSdP9F4BCOBKg';
+    const CHANNEL_URL = 'https://www.youtube.com/@BPlayzGamezYT';
+    const $ = id => document.getElementById(id);
+    const rows = [...document.querySelectorAll('.row')];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let channel = 0; // 0 is channel 1, the newest upload
+    let last;
+
+    function snow() {
+      const c = document.createElement('canvas');
+      c.className = 'snow'; c.width = 128; c.height = 72;
+      const g = c.getContext('2d'), px = g.createImageData(128, 72);
+      const draw = () => {
+        for (let i = 0; i < px.data.length; i += 4) {
+          px.data[i] = px.data[i + 1] = px.data[i + 2] = Math.random() * 230;
+          px.data[i + 3] = 255;
+        }
+        g.putImageData(px, 0, 0);
+      };
+      draw();
+      $('screen').append(c);
+      const t = setInterval(draw, 60);
+      setTimeout(() => { clearInterval(t); c.remove(); }, 420);
+    }
+
+    function tune(n, show) {
+      channel = n;
+      const row = rows[n - 1];
+      const title = show ? show.querySelector('strong').textContent : 'The newest upload';
+      const frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' +
+        (show ? show.dataset.id + '?' : 'videoseries?list=' + UPLOADS + '&') + 'autoplay=1&playsinline=1&rel=0';
+      frame.title = title;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+
+      $('tv').classList.add('playing');
+      $('screen').replaceChildren(frame);
+      if (!calm.matches) snow();
+
+      $('panel').className = 'panel ' + (row ? row.classList[1] : 'lilac');
+      $('now').querySelector('b').textContent = 'Channel ' + (n + 1) + (row ? ': ' + row.querySelector('h3 span').textContent : '');
+      $('now').querySelector('span').textContent = title;
+      $('open').href = show ? show.href : CHANNEL_URL;
+
+      last?.classList.remove('on'); last?.removeAttribute('aria-current');
+      show?.classList.add('on'); show?.setAttribute('aria-current', 'true');
+      last = show;
+      if ($('tv').getBoundingClientRect().top < 0) $('tv').scrollIntoView();
+    }
+
+    const flip = step => {
+      const n = (channel + step + rows.length + 1) % (rows.length + 1);
+      tune(n, rows[n - 1]?.querySelector('.show'));
+    };
+    // A thumbnail that won't load leaves the plain color block
+    for (const img of document.querySelectorAll('.show img')) img.onerror = () => { img.style.visibility = 'hidden'; };
+    const newTab = e => e.metaKey || e.ctrlKey || e.shiftKey;
+
+    $('up').onclick = () => flip(1);
+    $('down').onclick = () => flip(-1);
+    $('play').onclick = e => { if (newTab(e)) return; e.preventDefault(); tune(0); $('up').focus({ preventScroll: true }); };
+    rows.forEach((row, i) => row.addEventListener('click', e => {
+      const show = e.target.closest('.show');
+      if (!show || newTab(e)) return;
+      e.preventDefault();
+      tune(i + 1, show);
+    }));
+  </script>
+</body>
+</html>
