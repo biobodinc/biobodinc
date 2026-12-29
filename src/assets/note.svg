@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -58 240 308">
+<defs>
+<linearGradient id="noteg0" gradientUnits="userSpaceOnUse" x1="0" y1="96" x2="0" y2="190">
+<stop offset="0" stop-color="#FF3A1F"/>
+<stop offset="1" stop-color="#E0246E"/>
+</linearGradient>
+<linearGradient id="noteg1" gradientUnits="userSpaceOnUse" x1="0" y1="96" x2="0" y2="190">
+<stop offset="0" stop-color="#FFA51F"/>
+<stop offset="1" stop-color="#FF6A1A"/>
+</linearGradient>
+<linearGradient id="noteg2" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="162">
+<stop offset="0" stop-color="#FF3A1F"/>
+<stop offset="1" stop-color="#E0246E"/>
+</linearGradient>
+<linearGradient id="noteg3" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="162">
+<stop offset="0" stop-color="#FFA51F"/>
+<stop offset="1" stop-color="#FF6A1A"/>
+</linearGradient>
+<linearGradient id="noteg4" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="108" y2="250">
+<stop offset="0" stop-color="#FF3A1F"/>
+<stop offset="1" stop-color="#E0246E"/>
+</linearGradient>
+<linearGradient id="noteg5" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="108" y2="250">
+<stop offset="0" stop-color="#FFA51F"/>
+<stop offset="1" stop-color="#FF6A1A"/>
+</linearGradient>
+<clipPath id="notec6">
+<path clip-rule="evenodd" d="M0 196a54 54 0 1 1 108 0a54 54 0 1 1 -108 0ZM38 196a16 16 0 1 0 32 0a16 16 0 1 0 -32 0Z"/>
+</clipPath>
+<linearGradient id="noteg7" gradientUnits="userSpaceOnUse" x1="132" y1="114" x2="240" y2="222">
+<stop offset="0" stop-color="#FF3A1F"/>
+<stop offset="1" stop-color="#E0246E"/>
+</linearGradient>
+<linearGradient id="noteg8" gradientUnits="userSpaceOnUse" x1="132" y1="114" x2="240" y2="222">
+<stop offset="0" stop-color="#FFA51F"/>
+<stop offset="1" stop-color="#FF6A1A"/>
+</linearGradient>
+<clipPath id="notec9">
+<path clip-rule="evenodd" d="M132 168a54 54 0 1 1 108 0a54 54 0 1 1 -108 0ZM170 168a16 16 0 1 0 32 0a16 16 0 1 0 -32 0Z"/>
+</clipPath>
+<linearGradient id="noteg10" gradientUnits="userSpaceOnUse" x1="70" y1="40" x2="240" y2="-20">
+<stop offset="0" stop-color="#00D9FF"/>
+<stop offset="1" stop-color="#0A9BFF"/>
+</linearGradient>
+</defs>
+<path d="M70 96 L108 76 V190 H70 Z" fill="url(#noteg0)"/>
+<path d="M70 96 L108 76 Q89 106 89 146 V190 H70 Z" fill="url(#noteg1)"/>
+<path d="M202 26 L240 6 V162 H202 Z" fill="url(#noteg2)"/>
+<path d="M202 26 L240 6 Q221 36 221 76 V162 H202 Z" fill="url(#noteg3)"/>
+<path fill-rule="evenodd" d="M0 196a54 54 0 1 1 108 0a54 54 0 1 1 -108 0ZM38 196a16 16 0 1 0 32 0a16 16 0 1 0 -32 0Z" fill="url(#noteg4)"/>
+<g clip-path="url(#notec6)">
+<circle cx="45.36" cy="187.36" r="45.36" fill="url(#noteg5)"/>
+</g>
+<path fill-rule="evenodd" d="M132 168a54 54 0 1 1 108 0a54 54 0 1 1 -108 0ZM170 168a16 16 0 1 0 32 0a16 16 0 1 0 -32 0Z" fill="url(#noteg7)"/>
+<g clip-path="url(#notec9)">
+<circle cx="177.36" cy="159.36" r="45.36" fill="url(#noteg8)"/>
+</g>
+<path d="M70 84 V46 Q70 28 86 20 L222 -52 Q240 -61 240 -42 V-14 Q240 2 226 9 Z" fill="url(#noteg10)"/>
+</svg>

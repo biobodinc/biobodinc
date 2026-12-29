@@ -1,216 +1,294 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+// The home page. It has its own layout, so nothing here changes the other pages.
+// The drawings in src/assets are built from the pieces of the Biobod logo:
+// a slanted tab, a stem and a ring.
+import Bio from '../assets/bio.svg';
+import Bod from '../assets/bod.svg';
+import Play from '../assets/play.svg';
+import Note from '../assets/note.svg';
+import Rings from '../assets/ally.svg';
+
+const projects = [
+  {
+    name: 'BPlayzGamezYT',
+    tab: 'Gaming',
+    text: 'Gaming videos, highlights, and commentary on YouTube.',
+    href: '/bplayzgamezyt',
+    look: 'orange',
+    Mark: Play,
+  },
+  {
+    name: 'MixNest',
+    tab: 'Music',
+    text: 'Music and audio projects under the Biobod umbrella.',
+    href: '/mixnest',
+    look: 'violet',
+    Mark: Note,
+  },
+  {
+    name: 'SubAlly',
+    tab: 'Creators',
+    text: 'A place for small creators to grow their channels.',
+    href: 'https://subally.biobod.net',
+    look: 'blue',
+    Mark: Rings,
+    inactive: true, // Delete this line when SubAlly is working again
+  },
+];
+
+const description = 'The hub for everything we build: gaming content, music projects, tools, and whatever comes next.';
 ---
-<BaseLayout title="Biobod.net" description="Home of BPlayzGamezYT, MixNest, and more.">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Biobod.net</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content="Biobod.net" />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="https://www.biobod.net/icon-180.png" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/png" href="/icon-180.png" />
+  <link rel="apple-touch-icon" href="/icon-180.png" />
+  <link rel="preload" href="/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin />
+  <script is:inline>
+    // Light unless someone picked dark on this page. The old home page saved "dark"
+    // for every visitor under biobod-theme, so that value alone isn't a choice.
+    (function () {
+      var theme = 'light';
+      try { theme = localStorage.getItem('biobod-home-theme') || 'light'; } catch (e) {}
+      document.documentElement.dataset.theme = theme;
+      if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#0e0829';
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
 
-  <nav class="topbar">
-    <div class="topbar-left">
-      <a href="/bplayzgamezyt" class="tb-link tb-orange">BPlayzGamezYT</a>
-      <a href="/mixnest"       class="tb-link tb-green">MixNest</a>
-      <a href="https://subally.biobod.net" class="tb-link tb-red" target="_blank">
-        SubAlly <span class="badge">1</span>
-      </a>
-    </div>
-    <button class="theme-btn" id="themeBtn">
-      <span id="themeIcon">☀️</span>
-      <span id="themeLabel">Light Mode</span>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Biobod.net home">
+      <img src="/logo-small.webp" alt="" width="44" height="44" />
+    </a>
+    <nav aria-label="Main">
+      {projects.map((p) => <a class="wide" href={p.href}>{p.name}</a>)}
+      <a href="/form">Support</a>
+    </nav>
+    <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" />
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+      </svg>
     </button>
-  </nav>
+  </header>
 
-  <main class="page">
-    <section class="home-hero">
-      <div class="home-glow"></div>
-      <div class="home-badge">
-        <span class="pulse-dot" style="background:#22c55e;box-shadow:none"></span>
-        Live Network
-      </div>
-      <h1>Welcome to <span class="grad">Biobod.net</span></h1>
-      <p>The hub for everything we build — gaming content, music projects, tools, and whatever comes next.</p>
-      <div class="home-cards">
-        <a href="/bplayzgamezyt" class="home-card">
-          <div class="hc-icon">🎮</div>
-          <h3>BPlayzGamezYT</h3>
-          <p>Gaming videos, highlights, and commentary on YouTube.</p>
-          <span class="hc-arrow">→</span>
-        </a>
-        <a href="/mixnest" class="home-card">
-          <div class="hc-icon">🎵</div>
-          <h3>MixNest</h3>
-          <p>Music and audio projects under the Biobod umbrella.</p>
-          <span class="hc-arrow">→</span>
-        </a>
-        <a href="https://subally.biobod.net" class="home-card" target="_blank">
-          <div class="hc-icon">🤝</div>
-          <h3>SubAlly</h3>
-          <p>Our newest project — go check it out.</p>
-          <span class="hc-badge">New</span>
-          <span class="hc-arrow">→</span>
-        </a>
+  <main>
+    <section class="hero">
+      <h1>
+        <span class="sr">Biobod.net</span>
+        <Bio class="word" aria-hidden="true" />
+        <Bod class="word" aria-hidden="true" />
+      </h1>
+      <div class="intro">
+        <p class="lead">The hub for everything we build.</p>
+        <p>Gaming content, music projects, tools, and whatever comes next.</p>
       </div>
     </section>
 
-    <div class="news-bar">
-      <span class="news-label">NEWS</span>
-      <span>Our new project SubAlly has just released — <a href="https://subally.biobod.net" target="_blank">go check it out!</a></span>
-    </div>
-
-    <footer class="site-footer">
-      <p>© 2025 Biobod.net · <a href="/form">Support</a></p>
-    </footer>
+    <h2 class="sr" id="projects">Projects</h2>
+    <ul class="stems">
+      {projects.map(({ name, tab, text, href, look, Mark, inactive }) => (
+        <li class={`cell ${look}`}>
+          <a class:list={['project', { inactive }]} href={href}>
+            <span class="tab"><span>{inactive ? 'Inactive' : tab}</span></span>
+            <span class="stem">
+              <span class="mark"><Mark aria-hidden="true" /></span>
+              <span class="words">
+                <span class="name">{name}</span>
+                <span class="text">{text}{inactive && ' This site is inactive right now.'}</span>
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+      <li class="cell next">
+        <div class="project">
+          <span class="tab"></span>
+          <span class="stem"><span class="words"><span class="text">Whatever comes next</span></span></span>
+        </div>
+      </li>
+    </ul>
   </main>
 
-</BaseLayout>
+  <footer>
+    <p class="help">Need a hand with something? <a href="/form">Contact support</a></p>
+    <p>© {new Date().getFullYear()} Biobod.net</p>
+  </footer>
+
+  <script is:inline>
+    (function () {
+      var root = document.documentElement;
+      var button = document.getElementById('theme');
+      function show() { button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')); }
+      button.addEventListener('click', function () {
+        var theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0e0829' : '#ffffff';
+        try {
+          localStorage.setItem('biobod-home-theme', theme);
+          localStorage.setItem('biobod-theme', theme); // the other pages follow the same choice
+        } catch (e) {}
+        show();
+      });
+      show();
+    })();
+  </script>
+</body>
+</html>
 
 <style is:global>
-  .badge {
-    display: inline-block;
-    background: #22c55e;
-    color: #fff;
-    border-radius: 50%;
-    font-size: .65rem;
-    font-weight: 700;
-    width: 16px; height: 16px;
-    line-height: 16px;
-    text-align: center;
-    margin-left: 4px;
-    vertical-align: middle;
+  @font-face {
+    font-family: 'Gabarito';
+    src: url('/fonts/gabarito.woff2') format('woff2');
+    font-weight: 400 900;
+    font-display: swap;
   }
 
-  .home-hero {
-    min-height: calc(100vh - 60px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 80px 24px 60px;
-    position: relative;
-    overflow: hidden;
+  :root {
+    color-scheme: light;
+    --page: #ffffff;
+    --ink: #160b3d;
+    --soft: #574f78;
+    --line: #b9b1d6;
+    --slope: -14deg;   /* the slant of the logo's tab, eased so text can sit on it */
+    --rise: 24.94cqi;  /* tan(14deg) of a column's width: how far that slant climbs */
+    --gap: 14px;
+    --pad: clamp(16px, 4vw, 56px);
   }
-  .home-glow {
-    position: absolute; inset: 0;
-    background: none;
-    pointer-events: none;
-  }
-  .home-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(34,197,94,.12);
-    border: 1px solid rgba(34,197,94,.35);
-    color: #4ade80;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    margin-bottom: 22px;
-    animation: fadeDown .6s ease both;
-  }
-  .home-hero h1 {
-    font-size: clamp(2.6rem, 6vw, 5rem);
-    font-weight: 900;
-    margin-bottom: 18px;
-    animation: fadeDown .7s ease .1s both;
-  }
-  .home-hero > p {
-    color: var(--text-muted);
-    font-size: 1.1rem;
-    line-height: 1.75;
-    max-width: 520px;
-    margin-bottom: 52px;
-    animation: fadeDown .7s ease .2s both;
-  }
-  .grad {
-    color: var(--accent);
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --page: #0e0829;
+    --ink: #ffffff;
+    --soft: #b9b1dd;
+    --line: #55498a;
   }
 
-  .home-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-    width: 100%;
-    max-width: 900px;
-    animation: fadeDown .7s ease .3s both;
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Gabarito', system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.45;
+    background: var(--page);
+    color: var(--ink);
+    overflow-x: hidden;
   }
-  .home-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 28px 24px;
-    text-decoration: none;
-    color: var(--text);
-    text-align: left;
-    position: relative;
-    transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  a { color: inherit; }
+  :focus-visible { outline: 4px solid #0a9bff; outline-offset: 4px; border-radius: 6px; }
+
+  .sr {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
-  .home-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--accent);
-    box-shadow: 0 14px 44px var(--accent-glow);
-  }
-  .hc-icon { font-size: 2rem; }
-  .home-card h3 { font-size: 1.1rem; font-weight: 700; }
-  .home-card p  { font-size: .88rem; color: var(--text-muted); line-height: 1.6; flex: 1; }
-  .hc-arrow {
-    position: absolute;
-    right: 20px; top: 50%;
-    transform: translateY(-50%);
-    font-size: 1.1rem;
-    color: var(--accent2);
-    transition: transform var(--ease);
-  }
-  .home-card:hover .hc-arrow { transform: translateY(-50%) translateX(4px); }
-  .hc-badge {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    font-size: .68rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 10px;
-    width: fit-content;
+  .skip { position: absolute; left: 16px; top: -80px; z-index: 5; padding: 12px 18px; background: var(--ink); color: var(--page); }
+  .skip:focus { top: 16px; }
+
+  /* Header */
+  .top { display: flex; align-items: center; gap: 8px; padding: 16px var(--pad); }
+  .brand { display: block; margin-right: auto; border-radius: 12px; }
+  .brand img { display: block; border-radius: 12px; }
+  .top nav { display: flex; gap: 4px; }
+  .top nav a { padding: 11px 14px; font-weight: 600; text-decoration: none; }
+  .top nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .wide { display: none; }
+  #theme {
+    display: grid; place-items: center; width: 44px; height: 44px;
+    border: 0; background: none; color: inherit; cursor: pointer;
   }
 
-  .news-bar {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 18px 40px;
-    background: var(--bg-secondary);
-    border-top: 1px solid var(--border);
-    font-size: .9rem;
-    color: var(--text-muted);
-  }
-  .news-label {
-    background: var(--accent);
-    color: #fff;
-    font-size: .7rem;
-    font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 4px;
-    letter-spacing: .06em;
-    flex-shrink: 0;
-  }
-  .news-bar a { color: var(--accent2); text-decoration: none; font-weight: 600; }
-  .news-bar a:hover { text-decoration: underline; }
+  /* The name, as big as the screen allows */
+  .hero { padding: 20px var(--pad) 0; }
+  .word { display: block; height: auto; overflow: visible; }
+  .word:first-of-type { width: 77.92%; margin-bottom: 3%; } /* 494 of 634, so both lines share one scale */
+  .word:last-of-type { width: 100%; }
+  .intro { padding: 32px 0 44px; color: var(--soft); }
+  .lead { font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3rem); font-weight: 700; line-height: 1.08; letter-spacing: -.015em; color: var(--ink); margin-bottom: 10px; text-wrap: balance; }
 
-  .site-footer {
-    text-align: center;
-    padding: 28px 24px;
-    background: var(--bg-primary);
-    border-top: 1px solid var(--border);
-    font-size: .85rem;
-    color: var(--text-muted);
-  }
-  .site-footer a { color: var(--accent); text-decoration: none; }
+  /* Projects: each one is a tab and a stem, like the start of the logo */
+  .stems { list-style: none; display: grid; gap: var(--gap); padding: 0 var(--pad); }
+  .cell { container-type: inline-size; }
+  .project { display: flex; flex-direction: column; gap: var(--gap); height: 100%; text-decoration: none; color: var(--on); }
+  .project:focus-visible { outline-offset: 8px; }
 
-  @keyframes fadeDown {
-    from { opacity:0; transform:translateY(-16px); }
-    to   { opacity:1; transform:translateY(0); }
+  .tab {
+    display: flex; align-items: center; height: 58px; padding: 0 24px;
+    transform: skewY(var(--slope)); transform-origin: top right;
+    background: var(--tab); color: var(--on-tab);
+    border-radius: 30px 10px 30px 3px;
+    font-size: 1.25rem; font-weight: 700;
+  }
+  .stem { position: relative; flex: 1; display: flex; flex-direction: column; padding: calc(var(--rise) * .55) 24px 40px; }
+  .stem::before, .stem::after {
+    content: ''; position: absolute; inset: 0;
+    transform: skewY(var(--slope)); transform-origin: top right;
+  }
+  .stem::before { background: var(--face); border-radius: 44px 0 0 0; }
+  .stem::after { left: 56%; background: var(--fold); border-top-left-radius: 100% 50%; }
+  .mark, .words { position: relative; z-index: 1; }
+  .mark { align-self: flex-end; width: 56cqi; }
+  .mark svg { display: block; width: 100%; height: 48cqi; overflow: visible; }
+  .words { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 28px; }
+  .name { font-size: clamp(2rem, 12cqi, 2.9rem); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+  .text { font-size: 1.125rem; font-weight: 500; line-height: 1.35; max-width: 30ch; text-wrap: pretty; }
+
+  .orange { --face: #ff7a1f; --fold: #ff6410; --on: #160b3d; --tab: #0a9bff; --on-tab: #160b3d; }
+  .violet { --face: #4b17c4; --fold: #3c0fa8; --on: #ffffff; --tab: #ff7a1f; --on-tab: #160b3d; }
+  .blue   { --face: #0a9bff; --fold: #0089f0; --on: #160b3d; --tab: #4b17c4; --on-tab: #ffffff; }
+  /* An inactive project goes pale until it's back */
+  .inactive { --face: #d3e9ff; --fold: #c2deff; --on: #160b3d; --tab: #160b3d; --on-tab: #ffffff; }
+  [data-theme='dark'] .inactive { --tab: #ffffff; --on-tab: #160b3d; }
+
+  .next { --face: transparent; --fold: transparent; --on: var(--soft); --tab: transparent; }
+  .next .tab, .next .stem::before { border: 3px dashed var(--line); }
+  .next .stem::after { display: none; }
+  .next .stem { min-height: 220px; }
+
+  /* The footer is the ground the stems stand in, so it covers their slanted feet */
+  footer {
+    position: relative; z-index: 2;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px;
+    padding: 36px var(--pad) calc(36px + env(safe-area-inset-bottom));
+    background: #160b3d; color: #cfc8ec;
+  }
+  .help { color: #ffffff; font-weight: 600; }
+  footer a { text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  footer a:hover { color: #ffa51f; }
+
+  @media (min-width: 900px) {
+    .wide { display: block; }
+    h1 { display: grid; grid-template-columns: 494fr 634fr; gap: 1.25%; }
+    .word:first-of-type, .word:last-of-type { width: 100%; margin: 0; }
+    .hero { padding-top: 12px; }
+    .intro { display: flex; align-items: baseline; justify-content: space-between; gap: 40px; padding: 36px 0 8px; }
+    .lead { margin: 0; }
+    .stems { grid-template-columns: repeat(3, 1fr) .5fr; gap: 18px; }
+    .stem { min-height: 34rem; padding-inline: 28px; }
+    .next .stem { padding-inline: 20px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* On load the tabs drop into place and the rings roll in, once */
+    .letter .tab-piece { animation: drop .7s cubic-bezier(.3, 1.5, .5, 1) both; }
+    .round { transform-box: fill-box; transform-origin: center; animation: roll .9s cubic-bezier(.2, .8, .2, 1) both; }
+    @keyframes drop { from { transform: translateY(-70px); } }
+    @keyframes roll { from { transform: rotate(-200deg); } }
+
+    .tab, .stem { transition: translate .35s cubic-bezier(.3, 1.4, .5, 1); }
+    @media (hover: hover) {
+      a.project:hover .tab { translate: 0 -14px; }
+      a.project:hover .stem { translate: 0 -6px; }
+      .round { transition: rotate .8s cubic-bezier(.2, .8, .2, 1); }
+      .round:hover { rotate: 360deg; }
+    }
   }
 </style>

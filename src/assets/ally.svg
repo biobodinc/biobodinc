@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 200">
+<defs>
+<linearGradient id="allyg0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="200">
+<stop offset="0" stop-color="#FF3A1F"/>
+<stop offset="1" stop-color="#E0246E"/>
+</linearGradient>
+<linearGradient id="allyg1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="200">
+<stop offset="0" stop-color="#FFA51F"/>
+<stop offset="1" stop-color="#FF6A1A"/>
+</linearGradient>
+<clipPath id="allyc2">
+<path clip-rule="evenodd" d="M0 100a100 100 0 1 1 200 0a100 100 0 1 1 -200 0ZM58 100a42 42 0 1 0 84 0a42 42 0 1 0 -84 0Z"/>
+</clipPath>
+<clipPath id="allyc3">
+<path d="M60 100 H210 V210 H60 Z"/>
+</clipPath>
+<linearGradient id="allyg4" gradientUnits="userSpaceOnUse" x1="80" y1="0" x2="280" y2="200">
+<stop offset="0" stop-color="#0036B0"/>
+<stop offset="1" stop-color="#5B1FD6"/>
+</linearGradient>
+<linearGradient id="allyg5" gradientUnits="userSpaceOnUse" x1="80" y1="0" x2="280" y2="200">
+<stop offset="0" stop-color="#00D9FF"/>
+<stop offset="0.5" stop-color="#0A9BFF"/>
+<stop offset="1" stop-color="#0052E0"/>
+</linearGradient>
+<clipPath id="allyc6">
+<path clip-rule="evenodd" d="M80 100a100 100 0 1 1 200 0a100 100 0 1 1 -200 0ZM138 100a42 42 0 1 0 84 0a42 42 0 1 0 -84 0Z"/>
+</clipPath>
+</defs>
+<path fill-rule="evenodd" d="M0 100a100 100 0 1 1 200 0a100 100 0 1 1 -200 0ZM58 100a42 42 0 1 0 84 0a42 42 0 1 0 -84 0Z" fill="url(#allyg0)"/>
+<g clip-path="url(#allyc2)">
+<circle cx="118" cy="84" r="84" fill="url(#allyg1)"/>
+</g>
+<path fill-rule="evenodd" d="M80 100a100 100 0 1 1 200 0a100 100 0 1 1 -200 0ZM138 100a42 42 0 1 0 84 0a42 42 0 1 0 -84 0Z" fill="url(#allyg4)"/>
+<g clip-path="url(#allyc6)">
+<circle cx="162" cy="116" r="84" fill="url(#allyg5)"/>
+</g>
+<g clip-path="url(#allyc3)">
+<path fill-rule="evenodd" d="M0 100a100 100 0 1 1 200 0a100 100 0 1 1 -200 0ZM58 100a42 42 0 1 0 84 0a42 42 0 1 0 -84 0Z" fill="url(#allyg0)"/>
+<g clip-path="url(#allyc2)">
+<circle cx="118" cy="84" r="84" fill="url(#allyg1)"/>
+</g>
+</g>
+</svg>

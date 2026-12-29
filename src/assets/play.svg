@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 222 230">
+<defs>
+<clipPath id="playc0">
+<path clip-rule="evenodd" d="M0 40 Q0 0 36 18 L206 108 Q236 125 206 142 L36 232 Q0 250 0 210 ZM62 92 L124 125 L62 158 Z"/>
+</clipPath>
+<linearGradient id="playg1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="250">
+<stop offset="0" stop-color="#0036B0"/>
+<stop offset="1" stop-color="#5B1FD6"/>
+</linearGradient>
+<linearGradient id="playg2" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="120" y2="240">
+<stop offset="0" stop-color="#00D9FF"/>
+<stop offset="0.5" stop-color="#0A9BFF"/>
+<stop offset="1" stop-color="#0052E0"/>
+</linearGradient>
+</defs>
+<path fill-rule="evenodd" d="M0 40 Q0 0 36 18 L206 108 Q236 125 206 142 L36 232 Q0 250 0 210 ZM62 92 L124 125 L62 158 Z" fill="url(#playg1)"/>
+<g clip-path="url(#playc0)">
+<path d="M-10 0 H62 Q30 90 62 158 Q120 170 240 118 Q150 230 0 260 Z" fill="url(#playg2)"/>
+</g>
+</svg>
