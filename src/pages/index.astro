@@ -215,7 +215,11 @@ const description = 'The hub for everything we build: gaming content, music proj
   .lead { font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3rem); font-weight: 700; line-height: 1.08; letter-spacing: -.015em; color: var(--ink); margin-bottom: 10px; text-wrap: balance; }
 
   /* Projects: each one is a tab and a stem, like the start of the logo */
-  .stems { list-style: none; display: grid; gap: var(--gap); padding: 0 var(--pad); }
+  .stems {
+    list-style: none; display: grid; gap: var(--gap);
+    margin-top: -24px; padding: 24px var(--pad) 0; /* room for a lifted tab */
+    overflow: hidden; overflow: clip; /* cuts the slanted feet off level with the footer */
+  }
   .cell { container-type: inline-size; }
   .project { display: flex; flex-direction: column; gap: var(--gap); height: 100%; text-decoration: none; color: var(--on); }
   .project:focus-visible { outline-offset: 8px; }
@@ -254,9 +258,8 @@ const description = 'The hub for everything we build: gaming content, music proj
   .next .stem { min-height: 230px; }
   .next .text { font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
 
-  /* The footer is the ground the stems stand in, so it covers their slanted feet */
+  /* The footer is the ground the stems stand on */
   footer {
-    position: relative; z-index: 2;
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px;
     padding: 36px var(--pad) calc(36px + env(safe-area-inset-bottom));
     background: #160b3d; color: #cfc8ec;
@@ -278,7 +281,7 @@ const description = 'The hub for everything we build: gaming content, music proj
     .lead { margin: 0; }
     .stems { grid-template-columns: repeat(3, 1fr) .5fr; gap: 18px; }
     .stem { min-height: 34rem; padding-inline: 28px; }
-    .stem::before, .stem::after { bottom: -20px; } /* reaches under the footer, so a lifted stem leaves no gap */
+    .stem::before, .stem::after { bottom: -20px; } /* extra foot, so a lifted stem leaves no gap */
     .mark { width: 62cqi; }
     .mark svg { height: 56cqi; }
     .next .stem { padding-inline: 20px; }
