@@ -234,8 +234,10 @@ const description = 'The hub for everything we build: gaming content, music proj
   footer a { white-space: nowrap; text-decoration-thickness: 2px; text-underline-offset: 5px; }
   footer a:hover { color: #ffa51f; }
 
-  @media (min-width: 760px) {
+  @media (min-width: 700px) {
     .wide { display: block; }
+  }
+  @media (min-width: 980px) {
     .projects ul { grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .project { grid-template-rows: auto auto 1fr auto; padding: 28px; }
     .project::before { height: 260px; }
