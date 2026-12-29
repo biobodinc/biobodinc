@@ -55,7 +55,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
 
     <footer class="site-footer">
-      <p>© 2025 Biobod.net</p>
+      <p>© 2025 Biobod.net · <a href="/form">Support</a></p>
     </footer>
   </main>
 
@@ -207,6 +207,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-size: .85rem;
     color: var(--text-muted);
   }
+  .site-footer a { color: var(--accent); text-decoration: none; }
 
   @keyframes fadeDown {
     from { opacity:0; transform:translateY(-16px); }
