@@ -128,6 +128,11 @@ const description = 'The hub for everything we build: gaming content, music proj
         show();
       });
       show();
+
+      // Past the bottom of the page, iPhones show the background of <html>, so match the footer there
+      new IntersectionObserver(function (entries) {
+        root.classList.toggle('at-end', entries[0].isIntersecting && scrollY > 0);
+      }).observe(document.querySelector('footer'));
     })();
   </script>
 </body>
@@ -156,8 +161,11 @@ const description = 'The hub for everything we build: gaming content, music proj
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; background: var(--page); -webkit-text-size-adjust: 100%; }
+  html.at-end { background: #160b3d; } /* so iPhones show the footer's color under the page */
   body {
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column;
     font-family: 'Gabarito', system-ui, sans-serif;
     font-size: 1.125rem;
     line-height: 1.45;
@@ -165,6 +173,7 @@ const description = 'The hub for everything we build: gaming content, music proj
     color: var(--ink);
     overflow-x: hidden;
   }
+  main { flex: 1; }
   a { color: inherit; }
   :focus-visible { outline: 4px solid #0a9bff; outline-offset: 4px; border-radius: 6px; }
 
