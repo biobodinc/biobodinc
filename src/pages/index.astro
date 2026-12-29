@@ -1,7 +1,7 @@
 ---
 // The home page. It has its own layout, so nothing here changes the other pages.
 // The drawings in src/assets are built from the pieces of the Biobod logo:
-// a slanted tab, a stem and a ring.
+// a slanted stem and a folded ring.
 import Bio from '../assets/bio.svg';
 import Bod from '../assets/bod.svg';
 import Play from '../assets/play.svg';
@@ -11,7 +11,7 @@ import Rings from '../assets/ally.svg';
 const projects = [
   {
     name: 'BPlayzGamezYT',
-    tab: 'Gaming',
+    kind: 'Gaming',
     text: 'Gaming videos, highlights, and commentary on YouTube.',
     href: '/bplayzgamezyt',
     look: 'orange',
@@ -19,7 +19,7 @@ const projects = [
   },
   {
     name: 'MixNest',
-    tab: 'Music',
+    kind: 'Music',
     text: 'Music and audio projects under the Biobod umbrella.',
     href: '/mixnest',
     look: 'violet',
@@ -27,7 +27,7 @@ const projects = [
   },
   {
     name: 'SubAlly',
-    tab: 'Creators',
+    kind: 'Creators',
     text: 'A place for small creators to grow their channels.',
     href: 'https://subally.biobod.net',
     look: 'blue',
@@ -67,19 +67,14 @@ const description = 'The hub for everything we build: gaming content, music proj
   <a class="skip" href="#projects">Skip to projects</a>
 
   <header class="top">
-    <a class="brand" href="/" aria-label="Biobod.net home">
-      <img src="/logo-small.webp" alt="" width="44" height="44" />
+    <a class="brand" href="/">
+      <img src="/logo-small.webp" alt="Biobod.net" width="44" height="44" />
     </a>
     <nav aria-label="Main">
       {projects.map((p) => <a class="wide" href={p.href}>{p.name}</a>)}
       <a href="/form">Support</a>
     </nav>
-    <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" />
-        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
-      </svg>
-    </button>
+    <button type="button" id="theme">Dark mode</button>
   </header>
 
   <main>
@@ -89,35 +84,26 @@ const description = 'The hub for everything we build: gaming content, music proj
         <Bio class="word" aria-hidden="true" />
         <Bod class="word" aria-hidden="true" />
       </h1>
-      <div class="intro">
-        <p class="lead">The hub for everything we build.</p>
-        <p>Gaming content, music projects, tools, and whatever comes next.</p>
-      </div>
+      <p class="lead">Biobod is the hub for everything we build.</p>
+      <p class="more">Gaming content, music projects, tools, and whatever comes next.</p>
     </section>
 
-    <h2 class="sr" id="projects">Projects</h2>
-    <ul class="stems">
-      {projects.map(({ name, tab, text, href, look, Mark, inactive }) => (
-        <li class={`cell ${look}`}>
-          <a class:list={['project', { inactive }]} href={href}>
-            <span class="tab"><span>{inactive ? 'Inactive' : tab}</span></span>
-            <span class="stem">
-              <span class="mark"><Mark aria-hidden="true" /></span>
-              <span class="words">
-                <span class="name">{name}</span>
-                <span class="text">{text}{inactive && ' This site is inactive right now.'}</span>
-              </span>
-            </span>
-          </a>
-        </li>
-      ))}
-      <li class="cell next">
-        <div class="project">
-          <span class="tab"></span>
-          <span class="stem"><span class="words"><span class="text">Whatever comes next</span></span></span>
-        </div>
-      </li>
-    </ul>
+    <section class="projects" id="projects">
+      <h2>Our projects</h2>
+      <ul>
+        {projects.map(({ name, kind, text, href, look, Mark, inactive }) => (
+          <li>
+            <a class:list={['project', look, { inactive }]} href={href}>
+              <span class="kind">{inactive ? 'Inactive' : kind}</span>
+              <Mark class="mark" aria-hidden="true" />
+              <span class="name">{name}</span>
+              <span class="text">{text}{inactive && ' This site is inactive right now.'}</span>
+              <span class="go">Go to {name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   </main>
 
   <footer>
@@ -129,7 +115,8 @@ const description = 'The hub for everything we build: gaming content, music proj
     (function () {
       var root = document.documentElement;
       var button = document.getElementById('theme');
-      function show() { button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')); }
+      // The button names the look you'd switch to
+      function show() { button.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; }
       button.addEventListener('click', function () {
         var theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
         root.dataset.theme = theme;
@@ -159,10 +146,6 @@ const description = 'The hub for everything we build: gaming content, music proj
     --page: #ffffff;
     --ink: #160b3d;
     --soft: #574f78;
-    --line: #b9b1d6;
-    --slope: -14deg;   /* the slant of the logo's tab, eased so text can sit on it */
-    --rise: 24.94cqi;  /* tan(14deg) of a column's width: how far that slant climbs */
-    --gap: 14px;
     --pad: clamp(16px, 4vw, 56px);
   }
   [data-theme='dark'] {
@@ -170,7 +153,6 @@ const description = 'The hub for everything we build: gaming content, music proj
     --page: #0e0829;
     --ink: #ffffff;
     --soft: #b9b1dd;
-    --line: #55498a;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -194,71 +176,55 @@ const description = 'The hub for everything we build: gaming content, music proj
   .skip:focus { top: 16px; }
 
   /* Header */
-  .top { display: flex; align-items: center; gap: 8px; padding: 16px var(--pad); }
-  .brand { display: block; margin-right: auto; border-radius: 12px; }
+  .top { display: flex; align-items: center; gap: 4px; padding: 14px var(--pad); }
+  .brand { margin-right: auto; }
   .brand img { display: block; border-radius: 12px; }
   .top nav { display: flex; gap: 4px; }
-  .top nav a { padding: 11px 14px; font-weight: 600; text-decoration: none; }
-  .top nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .top nav a, #theme { padding: 11px 12px; font: inherit; font-weight: 600; text-decoration: none; }
+  .top nav a:hover, #theme:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
   .wide { display: none; }
-  #theme {
-    display: grid; place-items: center; width: 44px; height: 44px;
-    margin-right: -11px; border: 0; background: none; color: inherit; cursor: pointer;
-  }
+  #theme { margin-right: -12px; border: 0; background: none; color: var(--soft); cursor: pointer; }
 
-  /* The name, as big as the screen allows */
-  .hero { padding: 20px var(--pad) 0; }
-  .word { display: block; height: auto; overflow: visible; }
-  .word:first-of-type { width: 77.92%; margin-bottom: 3%; } /* 494 of 634, so both lines share one scale */
-  .word:last-of-type { width: 100%; }
-  .intro { padding: 32px 0 44px; color: var(--soft); }
-  .lead { font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3rem); font-weight: 700; line-height: 1.08; letter-spacing: -.015em; color: var(--ink); margin-bottom: 10px; text-wrap: balance; }
+  /* What this is */
+  .hero { padding: 16px var(--pad) 0; }
+  h1 { display: grid; grid-template-columns: 494fr 634fr; gap: 1.25%; }
+  .word { display: block; width: 100%; height: auto; overflow: visible; }
+  .lead { margin-top: 28px; font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
+  .more { margin-top: 8px; color: var(--soft); }
 
-  /* Projects: each one is a tab and a stem, like the start of the logo */
-  .stems {
-    list-style: none; display: grid; gap: var(--gap);
-    margin-top: -24px; padding: 24px var(--pad) 0; /* room for a lifted tab */
-    overflow: hidden; overflow: clip; /* cuts the slanted feet off level with the footer */
+  /* The projects */
+  .projects { padding: 36px var(--pad) 48px; }
+  h2 { margin-bottom: 14px; font-size: 1.5rem; font-weight: 800; }
+  .projects ul { list-style: none; display: grid; gap: 16px; }
+  .project {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: grid; grid-template-columns: 1fr auto; align-content: start;
+    height: 100%; padding: 22px;
+    border-radius: 40px 10px 40px 10px; /* the corners of the logo */
+    background: var(--face); color: var(--on); text-decoration: none;
   }
-  .cell { container-type: inline-size; }
-  .project { display: flex; flex-direction: column; gap: var(--gap); height: 100%; text-decoration: none; color: var(--on); }
-  .project:focus-visible { outline-offset: 8px; }
+  .project::before { /* the fold in the logo's ribbon, behind the drawing */
+    content: ''; position: absolute; z-index: -1; top: 0; right: 0;
+    width: 52%; height: 180px; background: var(--fold); border-bottom-left-radius: 100%;
+  }
+  .kind { font-weight: 700; }
+  .mark { width: 124px; height: 104px; }
+  .name, .text, .go { grid-column: 1 / -1; }
+  .name { font-size: 2.1rem; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+  .text { margin: 8px 0 20px; font-weight: 500; line-height: 1.35; max-width: 32ch; text-wrap: pretty; }
+  .go {
+    justify-self: start; align-self: end; padding: 12px 22px; border-radius: 99px;
+    background: var(--on); color: var(--go); font-weight: 700;
+  }
+  .project:hover .go { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
-  .tab {
-    display: flex; align-items: center; height: 58px; padding: 0 24px;
-    transform: skewY(var(--slope)); transform-origin: top right;
-    background: var(--tab); color: var(--on-tab);
-    border-radius: 30px 10px 30px 3px;
-    font-size: 1.25rem; font-weight: 700;
-  }
-  .stem { position: relative; flex: 1; display: flex; flex-direction: column; padding: calc(var(--rise) * .62 + 14px) 24px 40px; }
-  .stem::before, .stem::after {
-    content: ''; position: absolute; inset: 0;
-    transform: skewY(var(--slope)); transform-origin: top right;
-  }
-  .stem::before { background: var(--face); border-radius: 44px 0 0 0; }
-  .stem::after { left: 56%; background: var(--fold); border-top-left-radius: 100% 50%; }
-  .mark, .words { position: relative; z-index: 1; }
-  .mark { align-self: flex-end; width: 56cqi; }
-  .mark svg { display: block; width: 100%; height: 48cqi; overflow: visible; }
-  .words { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 28px; }
-  .name { font-size: clamp(2rem, 12cqi, 2.9rem); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
-  .text { font-size: 1.125rem; font-weight: 500; line-height: 1.35; max-width: 30ch; text-wrap: pretty; }
-
-  .orange { --face: #ff7a1f; --fold: #ff6410; --on: #160b3d; --tab: #0a9bff; --on-tab: #160b3d; }
-  .violet { --face: #4b17c4; --fold: #3c0fa8; --on: #ffffff; --tab: #ff5a92; --on-tab: #160b3d; }
-  .blue   { --face: #0a9bff; --fold: #0089f0; --on: #160b3d; --tab: #4b17c4; --on-tab: #ffffff; }
+  .orange { --face: #ff7a1f; --fold: #ff6410; --on: #160b3d; --go: #ffffff; }
+  .violet { --face: #4b17c4; --fold: #3c0fa8; --on: #ffffff; --go: #160b3d; }
+  .blue   { --face: #0a9bff; --fold: #0089f0; --on: #160b3d; --go: #ffffff; }
   /* An inactive project goes pale until it's back */
-  .inactive { --face: #d3e9ff; --fold: #c2deff; --on: #160b3d; --tab: #160b3d; --on-tab: #ffffff; }
-  [data-theme='dark'] .inactive { --tab: #ffffff; --on-tab: #160b3d; }
+  .inactive { --face: #d3e9ff; --fold: #bfdcff; }
+  .inactive .kind { justify-self: start; align-self: start; padding: 5px 14px; border-radius: 99px; background: #ffffff; }
 
-  .next { --face: transparent; --fold: transparent; --on: var(--soft); --tab: transparent; }
-  .next .tab, .next .stem::before { border: 3px dashed var(--line); }
-  .next .stem::after { display: none; }
-  .next .stem { min-height: 230px; }
-  .next .text { font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
-
-  /* The footer is the ground the stems stand on */
   footer {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px;
     padding: 36px var(--pad) calc(36px + env(safe-area-inset-bottom));
@@ -268,38 +234,25 @@ const description = 'The hub for everything we build: gaming content, music proj
   footer a { white-space: nowrap; text-decoration-thickness: 2px; text-underline-offset: 5px; }
   footer a:hover { color: #ffa51f; }
 
-  @media (min-width: 640px) {
+  @media (min-width: 760px) {
     .wide { display: block; }
-    .stems { grid-template-columns: 1fr 1fr; }
-    h1 { display: grid; grid-template-columns: 494fr 634fr; gap: 1.25%; }
-    .word:first-of-type, .word:last-of-type { width: 100%; margin: 0; }
-    .hero { padding-top: 12px; }
+    .projects ul { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .project { grid-template-rows: auto auto 1fr auto; padding: 28px; }
+    .project::before { height: 260px; }
+    .mark { width: 11vw; max-width: 180px; height: 11vw; max-height: 160px; }
+    .name { margin-top: 28px; font-size: clamp(1.7rem, 2.9vw, 2.6rem); }
   }
-
-  @media (min-width: 900px) {
-    .intro { display: flex; align-items: baseline; justify-content: space-between; gap: 40px; padding: 36px 0 44px; }
-    .lead { margin: 0; }
-    .stems { grid-template-columns: repeat(3, 1fr) .5fr; gap: 18px; }
-    .stem { min-height: 34rem; padding-inline: 28px; }
-    .stem::before, .stem::after { bottom: -20px; } /* extra foot, so a lifted stem leaves no gap */
-    .mark { width: 62cqi; }
-    .mark svg { height: 56cqi; }
-    .next .stem { padding-inline: 20px; }
+  @media (min-width: 1100px) {
+    h1 { max-width: 1000px; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    /* On load the tabs drop into place and the rings roll in, once */
-    .letter .tab-piece { animation: drop .7s cubic-bezier(.3, 1.5, .5, 1) both; }
+    /* On load the dot of the i drops into place and the o's roll in, once */
+    .dot { animation: drop .7s cubic-bezier(.3, 1.5, .5, 1) both; }
     .round { transform-box: fill-box; transform-origin: center; animation: roll .9s cubic-bezier(.2, .8, .2, 1) both; }
     @keyframes drop { from { transform: translateY(-70px); } }
     @keyframes roll { from { transform: rotate(-200deg); } }
-
-    .tab, .stem { transition: translate .35s cubic-bezier(.3, 1.4, .5, 1); }
-    @media (hover: hover) {
-      a.project:hover .tab { translate: 0 -14px; }
-      a.project:hover .stem { translate: 0 -6px; }
-      .round { transition: rotate .8s cubic-bezier(.2, .8, .2, 1); }
-      .round:hover { rotate: 360deg; }
-    }
+    .mark { transition: scale .3s ease-out; }
+    .project:hover .mark { scale: 1.06; }
   }
 </style>
