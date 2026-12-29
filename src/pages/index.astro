@@ -265,15 +265,20 @@ const description = 'The hub for everything we build: gaming content, music proj
   footer a { white-space: nowrap; text-decoration-thickness: 2px; text-underline-offset: 5px; }
   footer a:hover { color: #ffa51f; }
 
-  @media (min-width: 900px) {
+  @media (min-width: 640px) {
     .wide { display: block; }
+    .stems { grid-template-columns: 1fr 1fr; }
     h1 { display: grid; grid-template-columns: 494fr 634fr; gap: 1.25%; }
     .word:first-of-type, .word:last-of-type { width: 100%; margin: 0; }
     .hero { padding-top: 12px; }
+  }
+
+  @media (min-width: 900px) {
     .intro { display: flex; align-items: baseline; justify-content: space-between; gap: 40px; padding: 36px 0 44px; }
     .lead { margin: 0; }
     .stems { grid-template-columns: repeat(3, 1fr) .5fr; gap: 18px; }
     .stem { min-height: 34rem; padding-inline: 28px; }
+    .stem::before, .stem::after { bottom: -20px; } /* reaches under the footer, so a lifted stem leaves no gap */
     .mark { width: 62cqi; }
     .mark svg { height: 56cqi; }
     .next .stem { padding-inline: 20px; }
