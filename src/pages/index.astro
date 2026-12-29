@@ -129,7 +129,7 @@ const description = 'The hub for everything we build: gaming content, music proj
       });
       show();
 
-      // Past the bottom of the page, iPhones show the background of <html>, so match the footer there
+      // Past the bottom of the page, iPhones show the page's own background, so match the footer there
       new IntersectionObserver(function (entries) {
         root.classList.toggle('at-end', entries[0].isIntersecting && scrollY > 0);
       }).observe(document.querySelector('footer'));
@@ -162,7 +162,10 @@ const description = 'The hub for everything we build: gaming content, music proj
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; background: var(--page); -webkit-text-size-adjust: 100%; }
-  html.at-end { background: #160b3d; } /* so iPhones show the footer's color under the page */
+  /* iPhones fill the space under the page with <body>'s color, so it turns the footer's color
+     at the end. The header and main keep the page color themselves. */
+  .at-end, .at-end body { background: #160b3d; }
+  .top, main { background: var(--page); }
   body {
     min-height: 100vh; min-height: 100dvh;
     display: flex; flex-direction: column;
