@@ -135,7 +135,7 @@
       .row h3 b { font-size: 2.5rem; }
       .lane { margin: 0; padding: 2px; }
       .lane li { flex: var(--h) 1 0; min-width: 8.25rem; width: auto; }
-      .show img { height: 104px; }
+      .show img { height: 128px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -175,16 +175,17 @@
       </section>
 
       <!-- To add a video, copy one <li> line. Change the id in all three places, the title and the time.
-           --h is the length in hours, which sets how wide the block is. -->
+           --h is the length in hours, which sets how wide the block is.
+           The video must allow embedding on YouTube, or the TV can't play it. -->
       <section class="guide" id="guide">
         <h2>What’s on</h2>
         <p>Pick a stream or video and it plays on the TV up top. The wider the block, the longer the stream.</p>
       <div class="row pink">
         <h3><b>2</b> <span>Minecraft</span></h3>
         <ul class="lane">
-          <li style="--h:0.52"><a class="show" href="https://www.youtube.com/watch?v=rwrT4O_HvyU" data-id="rwrT4O_HvyU"><img src="https://i.ytimg.com/vi/rwrT4O_HvyU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>The best Minecraft PVPer vs. the most dangerous mobs in Minecraft</strong><small>31m</small></a></li>
-          <li style="--h:3.7"><a class="show" href="https://www.youtube.com/watch?v=194FNZLOnEc" data-id="194FNZLOnEc"><img src="https://i.ytimg.com/vi/194FNZLOnEc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Minecraft hardcore EP1</strong><small>3h 42m</small></a></li>
           <li style="--h:1.23"><a class="show" href="https://www.youtube.com/watch?v=zkTd-0qtnPU" data-id="zkTd-0qtnPU"><img src="https://i.ytimg.com/vi/zkTd-0qtnPU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>The best kind of Minecraft! | Minecraft: Console Edition</strong><small>1h 14m</small></a></li>
+          <li style="--h:3.7"><a class="show" href="https://www.youtube.com/watch?v=194FNZLOnEc" data-id="194FNZLOnEc"><img src="https://i.ytimg.com/vi/194FNZLOnEc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Minecraft hardcore EP1</strong><small>3h 42m</small></a></li>
+          <li style="--h:2.35"><a class="show" href="https://www.youtube.com/watch?v=lfFZtW1WNUI" data-id="lfFZtW1WNUI"><img src="https://i.ytimg.com/vi/lfFZtW1WNUI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Minecraft with chill tunes</strong><small>2h 21m</small></a></li>
           <li style="--h:2.58"><a class="show" href="https://www.youtube.com/watch?v=ES3qM6OAR8I" data-id="ES3qM6OAR8I"><img src="https://i.ytimg.com/vi/ES3qM6OAR8I/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Minecraft Server Minigames</strong><small>2h 35m</small></a></li>
           <li style="--h:4.58"><a class="show" href="https://www.youtube.com/watch?v=Y0A3aW8svIY" data-id="Y0A3aW8svIY"><img src="https://i.ytimg.com/vi/Y0A3aW8svIY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><strong>Minecraft chill</strong><small>4h 35m</small></a></li>
         </ul>
