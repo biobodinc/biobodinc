@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MixNestFM</title>
+  <meta name="description" content="The radio for beginner music, from MixNest. Everyone who opens it hears the same song at the same moment.">
+  <meta name="theme-color" content="#ff5a36">
+  <link rel="icon" type="image/svg+xml" href="/mixnest/nest.svg">
+  <link rel="preload" href="/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // The same light/dark choice as the home page
+    (function () {
+      var theme = 'light';
+      try { theme = localStorage.getItem('biobod-home-theme') || 'light'; } catch (e) {}
+      document.documentElement.dataset.theme = theme;
+      if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#1c0629';
+    })();
+  </script>
+  <style>
+    @font-face { font-family: 'Unbounded'; src: url('/fonts/unbounded.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+    @font-face { font-family: 'Gabarito'; src: url('/fonts/gabarito.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+
+    :root {
+      color-scheme: light;
+      --page: #ff5a36; --ink: #2a0a3c;
+      --case: #fff3d6; --case-low: #ecd3a2; --case-ink: #2a0a3c; --cone: #2a0a3c; --mesh: #ff5a36;
+      --glass: #2a0a3c; --glass-ink: #ffe3a3; --glass-soft: #cdb6dc; --needle: #ff5a36;
+      --info: #ffc21a; --info-ink: #2a0a3c;
+      --foot: #2a0a3c; --foot-ink: #e6d6f2;
+      --side: max(clamp(16px, 4vw, 56px), env(safe-area-inset-left), env(safe-area-inset-right));
+      --wide: 'Unbounded', 'Arial Black', sans-serif;
+    }
+    [data-theme='dark'] {
+      color-scheme: dark;
+      --page: #1c0629; --ink: #fff3d6;
+      --case: #ff5a36; --case-low: #c93a1b; --case-ink: #1c0629; --cone: #1c0629; --mesh: #ff5a36;
+      --glass: #ffc864; --glass-ink: #2a0a3c; --glass-soft: #5b2f4a; --needle: #d42412;
+      --info: #3b1153; --info-ink: #fff3d6;
+      --foot: #12031b; --foot-ink: #d8c4e8;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; min-width: 0; }
+    [hidden] { display: none !important; }
+    html { background: var(--page); -webkit-text-size-adjust: 100%; }
+    /* iPhones fill the space under the page with <body>'s color, so it turns the footer's color at the end */
+    .at-end, .at-end body { background: var(--foot); }
+    body { min-height: 100svh; display: flex; flex-direction: column; background: var(--page); color: var(--ink); font: 500 1.1875rem/1.45 'Gabarito', system-ui, sans-serif; overflow-x: clip; }
+    a { color: inherit; }
+    ol { list-style: none; }
+    :focus-visible { outline: 4px solid #1f4bff; outline-offset: 4px; border-radius: 6px; }
+    [data-theme='dark'] :focus-visible, footer :focus-visible { outline-color: #ffffff; }
+    h1, h2 { font-family: var(--wide); text-wrap: balance; }
+
+    .top { display: flex; align-items: center; gap: clamp(14px, 3vw, 28px); padding: 10px var(--side); background: var(--page); }
+    .top a, .top button { padding-block: 11px; font: inherit; font-weight: 700; color: inherit; text-decoration: none; white-space: nowrap; }
+    .top a:first-child { margin-right: auto; }
+    .top button { border: 0; background: none; cursor: pointer; }
+    .top a:hover, .top button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+    /* The radio */
+    .stage { padding: 4px var(--side) clamp(44px, 6vw, 72px); background: var(--page); }
+    .stage > div { max-width: 1120px; margin-inline: auto; }
+    h1 { font-size: clamp(2.4rem, 11.2vw, 6.5rem); font-weight: 900; line-height: 1; letter-spacing: -.05em; }
+    .handle { width: 56%; height: 44px; margin: 14px auto 0; border: 14px solid var(--case-low); border-bottom: 0; border-radius: 26px 26px 0 0; }
+    .set { position: relative; display: grid; gap: 18px; padding: 18px; border-radius: 34px; background: var(--case); color: var(--case-ink); box-shadow: inset 0 -14px 0 var(--case-low), 0 18px 0 -4px rgb(0 0 0 / .18); padding-bottom: 32px; }
+    .set::after { content: ''; position: absolute; inset: auto 12% -12px; height: 12px; border-radius: 0 0 8px 8px; background: linear-gradient(90deg, var(--cone) 56px, transparent 56px calc(100% - 56px), var(--cone) calc(100% - 56px)); }
+
+    .speaker { position: relative; display: grid; place-items: center; height: 116px; border-radius: 20px; overflow: hidden; background: var(--cone); }
+    .speaker::before, .speaker i { content: ''; position: absolute; border-radius: 50%; background: var(--mesh); }
+    .speaker::before { width: 330px; height: 330px; opacity: .3; }
+    .speaker i { width: 150px; height: 150px; }
+    .speaker::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, transparent 3.2px, var(--cone) 3.8px) center / 13px 13px; }
+
+    .glass { padding: 16px 18px 18px; border-radius: 20px; background: var(--glass); color: var(--glass-ink); box-shadow: inset 0 5px 0 rgb(0 0 0 / .22); }
+    .scale { position: relative; height: 56px; margin-inline: 4px; }
+    .marks { position: absolute; inset: 0; display: flex; justify-content: space-between; font: 600 .875rem/1 var(--wide); }
+    .marks span { width: 0; display: flex; justify-content: center; }
+    .ticks { position: absolute; inset: 24px 0 auto; height: 20px; }
+    .ticks i { position: absolute; bottom: 0; width: 2px; height: 10px; margin-left: -1px; background: var(--glass-soft); }
+    .ticks i.big { height: 20px; background: var(--glass-ink); }
+    .needle { position: absolute; top: 16px; bottom: 0; left: 0; width: 5px; margin-left: -2.5px; border-radius: 3px; background: var(--needle); transition: left .5s linear; }
+    .air { display: inline-flex; align-items: center; gap: 9px; margin-top: 12px; font-weight: 700; }
+    .air::before { content: ''; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--glass-soft); }
+    .live .air::before { border-color: var(--needle); background: var(--needle); }
+    .title { margin-top: 2px; font: 800 clamp(1.4rem, 1rem + 2vw, 2.4rem)/1.12 var(--wide); letter-spacing: -.02em; overflow-wrap: anywhere; }
+    .artist { margin-top: 6px; min-height: 1.45em; font-size: 1.25rem; font-weight: 600; }
+    .clock { float: right; margin-top: 12px; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+    .knob { position: relative; flex: none; width: 92px; height: 92px; border: 0; border-radius: 50%; background: var(--cone); box-shadow: inset 0 0 0 9px var(--case), inset 0 0 0 12px var(--case-ink), 0 0 0 4px var(--case-ink); cursor: pointer; }
+    .knob:focus-visible { border-radius: 50%; outline-offset: 8px; }
+    .knob svg { position: absolute; inset: 0; margin: auto; width: 34px; height: 34px; fill: var(--mesh); }
+    .knob:hover svg { scale: 1.12; }
+    .status { flex: 1 1 11rem; font-weight: 600; }
+    .btn { display: inline-block; padding: 14px 24px; border: 0; border-radius: 99px; background: var(--case-ink); color: #ffffff; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; }
+    .btn:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+    /* Under the radio */
+    .info { display: grid; gap: 44px clamp(32px, 6vw, 96px); flex: 1; padding: clamp(48px, 7vw, 88px) var(--side); background: var(--info); color: var(--info-ink); }
+    main { flex: 1; display: flex; flex-direction: column; }
+    h2 { font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.4rem); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; }
+    .info p { max-width: 42ch; margin-top: 12px; }
+    .info .btn { margin-top: 20px; background: var(--info-ink); color: var(--info); }
+    .next li { display: grid; grid-template-columns: 4.2rem 1fr; padding: 12px 0; border-bottom: 3px solid; font-variant-numeric: tabular-nums; }
+    .next h2 { margin-bottom: 10px; }
+    .next b { display: block; overflow-wrap: anywhere; }
+
+    footer { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 32px var(--side) max(32px, env(safe-area-inset-bottom)); background: var(--foot); color: var(--foot-ink); }
+    footer p { margin-right: auto; }
+    footer a { text-underline-offset: 4px; }
+
+    @media (min-width: 820px) {
+      .set { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: 1fr auto; gap: 24px 28px; padding: 30px 30px 48px; border-radius: 48px; }
+      .speaker { grid-row: span 2; height: auto; min-height: 340px; border-radius: 28px; }
+      .speaker::before { width: 128%; height: auto; aspect-ratio: 1; }
+      .speaker i { width: 58%; height: auto; aspect-ratio: 1; }
+      .speaker::after { background-size: 16px 16px; background-image: radial-gradient(circle, transparent 4px, var(--cone) 4.7px); }
+      .glass { padding: 24px 28px 28px; }
+      .handle { height: 56px; border-width: 18px; border-bottom: 0; border-radius: 34px 34px 0 0; }
+      .info { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .on .speaker i { animation: thump 1s ease-in-out infinite alternate; }
+      @keyframes thump { to { transform: scale(1.12); } }
+    }
+    @media (prefers-reduced-motion: reduce) { .needle { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a href="/"><span aria-hidden="true">←</span> biobod.net</a>
+    <a href="/mixnest">MixNest</a>
+    <button type="button" id="theme">Dark mode</button>
+  </header>
+
+  <main>
+    <section class="stage">
+      <div>
+        <h1>MixNestFM</h1>
+        <div class="handle" aria-hidden="true"></div>
+        <div class="set" id="set">
+          <div class="speaker" aria-hidden="true"><i></i></div>
+          <div class="glass">
+            <div class="scale" aria-hidden="true">
+              <div class="marks" id="marks"></div>
+              <div class="ticks" id="ticks"></div>
+              <div class="needle" id="needle"></div>
+            </div>
+            <span class="clock" id="clock"></span>
+            <p class="air" id="air">Tuning in</p>
+            <p class="title" id="title">MixNestFM</p>
+            <p class="artist" id="artist"></p>
+          </div>
+          <div class="controls">
+            <button class="knob" id="knob" type="button" aria-label="Play" hidden><svg viewBox="0 0 34 34" aria-hidden="true"><path id="icon" d=""/></svg></button>
+            <a class="btn" id="send" href="/form?project=MixNest" hidden>Send your music</a>
+            <button class="btn" id="retry" type="button" hidden>Try again</button>
+            <p class="status" id="status" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info">
+      <div>
+        <h2>Everyone hears the same thing</h2>
+        <p>MixNestFM works like a real station. The songs run around the clock, and pressing play drops you in wherever the song is right now. There’s no skip button.</p>
+        <p>The music comes from beginners, through our label <a href="/mixnest">MixNest</a>.</p>
+      </div>
+      <div class="next" id="next" hidden>
+        <h2>Coming up</h2>
+        <ol id="upcoming"></ol>
+      </div>
+      <div id="invite">
+        <h2>Got a song?</h2>
+        <p>If you made it yourself, it can go on the radio.</p>
+        <a class="btn" href="/mixnest#send">How to send it</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>MixNestFM is part of <a href="/">Biobod.net</a></p>
+    <a href="/form?project=MixNestFM">Support</a>
+  </footer>
+
+  <script>
+    /* How the station stays live without a streaming server:
+       the songs form one endless loop that started at the beginning of 1970, like the clock itself.
+       The time of day alone says which song is on and how far in it is, so every listener
+       works out the same answer. The song list is tracks.json, made from the MP3s in /mixnestfm/music. */
+    const $ = id => document.getElementById(id);
+    const LIST = '/mixnestfm/tracks.json';
+    const SLACK = 3; // seconds a listener may be off before we move them back in step
+
+    const audio = new Audio();
+    let tracks = [];
+    let current = null;  // the song in the player
+    let listening = false;
+    let clockFix = 0;    // how far this device's clock is off, in ms
+
+    // Which song is on at a moment, and how many seconds in it is
+    function songAt(ms) {
+      const loop = tracks.reduce((sum, t) => sum + t.seconds, 0);
+      let into = (ms / 1000) % loop;
+      let i = 0;
+      while (i < tracks.length - 1 && into >= tracks[i].seconds) into -= tracks[i++].seconds;
+      return { track: tracks[i], i, into };
+    }
+    const now = () => Date.now() + clockFix;
+
+    async function loadList() {
+      const sent = Date.now();
+      const answer = await fetch(LIST, { cache: 'no-store' });
+      if (!answer.ok) throw new Error('Song list answered ' + answer.status);
+      const got = Date.now();
+      // The server's clock settles it if this device's is wrong. It only counts whole seconds,
+      // so a small difference means the device is already right.
+      const server = Date.parse(answer.headers.get('date'));
+      const off = server + 500 - (sent + got) / 2;
+      clockFix = Math.abs(off) > 2000 ? off : 0;
+      return answer.json();
+    }
+
+    // Join the station where it is right now
+    function tune() {
+      // Looking a little ahead means the last moments of a song lead into the next one
+      const spot = songAt(now() + SLACK * 1000);
+      const start = Math.max(0, spot.into - SLACK);
+      listening = true;
+      current = spot.track;
+      audio.src = '/mixnestfm/music/' + encodeURIComponent(current.file);
+      if (start) audio.currentTime = start;
+      say('Tuning in…');
+      audio.play().catch(e => { if (e.name === 'NotAllowedError') stop('Press play to listen.'); });
+      announce();
+      show();
+    }
+    function stop(message = '') {
+      listening = false;
+      current = null;
+      audio.pause();
+      audio.removeAttribute('src'); // stops the download too
+      audio.load();
+      say(message);
+      show();
+    }
+    // Slow connections and naps fall behind, so catch up with everyone else
+    function keepStep() {
+      if (!listening || audio.paused || audio.seeking || audio.readyState < 3) return;
+      const { track, into } = songAt(now());
+      if (track.file !== current.file || into < SLACK || into > track.seconds - SLACK) return;
+      if (Math.abs(audio.currentTime - into) > SLACK) audio.currentTime = into;
+    }
+
+    audio.addEventListener('playing', () => { say('You’re live with everyone else.'); keepStep(); });
+    audio.addEventListener('waiting', () => { if (listening) say('Catching the signal…'); });
+    audio.addEventListener('ended', () => {
+      if (!listening) return;
+      tune();
+      // New songs join the loop between two songs, never in the middle of one
+      loadList().then(list => { if (list.length) { tracks = list; show(); } }).catch(console.error);
+    });
+    audio.addEventListener('pause', () => { if (listening && !audio.ended) stop(); }); // headphones out, a call
+    audio.addEventListener('error', () => {
+      if (!listening) return;
+      say('Lost the signal. Trying again…');
+      setTimeout(() => { if (listening && audio.error) tune(); }, 4000);
+    });
+
+    // The song on a phone's lock screen
+    function announce() {
+      if (!('mediaSession' in navigator)) return;
+      navigator.mediaSession.metadata = new MediaMetadata({ title: current.title, artist: current.artist, album: 'MixNestFM' });
+    }
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.setActionHandler('play', tune);
+      navigator.mediaSession.setActionHandler('pause', () => stop());
+    }
+
+    /* What the radio shows */
+    const say = text => { $('status').textContent = text; };
+    const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    const hhmm = ms => new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+    // The dial counts through the song that's on. With nothing on, it's a plain FM dial.
+    let dialFor = '';
+    function drawDial(track) {
+      const key = track ? track.file : 'fm';
+      if (key === dialFor) return;
+      dialFor = key;
+      const labels = track ? [0, 1, 2, 3, 4].map(n => mmss(track.seconds * n / 4)) : [88, 92, 96, 100, 104, 108];
+      $('marks').innerHTML = labels.map(l => `<span>${l}</span>`).join('');
+      const steps = (labels.length - 1) * 5;
+      $('ticks').innerHTML = Array.from({ length: steps + 1 }, (_, n) => `<i class="${n % 5 ? '' : 'big'}" style="left:${n / steps * 100}%"></i>`).join('');
+    }
+
+    let upcomingFor = '';
+    function drawUpcoming(spot) {
+      const key = spot.track.file + tracks.length;
+      if (key === upcomingFor) return;
+      upcomingFor = key;
+      let start = now() - spot.into * 1000;
+      const items = [];
+      for (let n = 0; n < Math.min(5, tracks.length); n++) {
+        start += tracks[(spot.i + n) % tracks.length].seconds * 1000;
+        const track = tracks[(spot.i + n + 1) % tracks.length];
+        const li = document.createElement('li');
+        const text = document.createElement('div');
+        const title = document.createElement('b');
+        const time = document.createElement('span');
+        time.textContent = hhmm(start);
+        title.textContent = track.title;
+        text.append(title, track.artist);
+        li.append(time, text);
+        items.push(li);
+      }
+      $('upcoming').replaceChildren(...items);
+    }
+
+    function show() {
+      if (!tracks.length) return;
+      const spot = songAt(now());
+      const track = current || spot.track;
+      const into = current ? audio.currentTime : spot.into;
+      $('title').textContent = track.title;
+      $('artist').textContent = track.artist;
+      $('clock').textContent = mmss(Math.min(into, track.seconds)) + ' / ' + mmss(track.seconds);
+      drawDial(track);
+      $('needle').style.left = Math.min(100, into / track.seconds * 100) + '%';
+      drawUpcoming(spot);
+      $('set').classList.toggle('on', listening);
+      $('knob').setAttribute('aria-label', listening ? 'Stop' : 'Play');
+      $('icon').setAttribute('d', listening ? 'M6 6h22v22H6z' : 'M8 3l23 14L8 31z');
+    }
+
+    async function open() {
+      $('retry').hidden = true;
+      drawDial(null);
+      try {
+        tracks = await loadList();
+      } catch (e) {
+        console.error(e);
+        $('air').textContent = 'No signal';
+        say('The station didn’t answer.');
+        $('retry').hidden = false;
+        return;
+      }
+      const onAir = tracks.length > 0;
+      $('air').textContent = onAir ? 'On air' : 'Off air';
+      $('set').classList.toggle('live', onAir);
+      $('knob').hidden = !onAir;
+      $('next').hidden = !onAir;
+      $('send').hidden = onAir;
+      if (!onAir) {
+        $('title').textContent = 'Nothing on yet';
+        $('artist').textContent = 'The first song could be yours.';
+        return;
+      }
+      say('Press play to listen.');
+      show();
+      setInterval(() => { keepStep(); show(); }, 1000);
+    }
+
+    $('knob').onclick = () => listening ? stop('Press play to listen.') : tune();
+    $('retry').onclick = open;
+    open();
+
+    // Light/dark button, same as the home page. It names the look you'd switch to.
+    const root = document.documentElement;
+    const showTheme = () => { $('theme').textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; };
+    $('theme').onclick = () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1c0629' : '#ff5a36';
+      try { localStorage.setItem('biobod-home-theme', theme); } catch (e) {}
+      showTheme();
+    };
+    showTheme();
+
+    new IntersectionObserver(([footer]) => {
+      root.classList.toggle('at-end', footer.isIntersecting && scrollY > 0);
+    }).observe(document.querySelector('footer'));
+  </script>
+</body>
+</html>
