@@ -66,8 +66,8 @@
     .set { position: relative; display: grid; gap: 18px; padding: 18px; border-radius: 34px; background: var(--case); color: var(--case-ink); box-shadow: inset 0 -14px 0 var(--case-low), 0 18px 0 -4px rgb(0 0 0 / .18); padding-bottom: 32px; }
     .set::after { content: ''; position: absolute; inset: auto 12% -12px; height: 12px; border-radius: 0 0 8px 8px; background: linear-gradient(90deg, var(--cone) 56px, transparent 56px calc(100% - 56px), var(--cone) calc(100% - 56px)); }
 
-    .speaker { position: relative; display: grid; place-items: center; height: 116px; border-radius: 20px; overflow: hidden; background: var(--cone); }
-    .speaker::before, .speaker i { content: ''; position: absolute; border-radius: 50%; background: var(--mesh); }
+    .speaker { position: relative; height: 116px; border-radius: 20px; overflow: hidden; background: var(--cone); }
+    .speaker::before, .speaker i { content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; background: var(--mesh); }
     .speaker::before { width: 330px; height: 330px; opacity: .3; }
     .speaker i { width: 150px; height: 150px; }
     .speaker::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, transparent 3.2px, var(--cone) 3.8px) center / 13px 13px; }
