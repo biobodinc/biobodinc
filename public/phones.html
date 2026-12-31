@@ -4,5 +4,5 @@
 const q=new URLSearchParams(location.search),w=q.get('w')||390;localStorage.setItem('biobod-home-theme',q.get('t')||'light');
 if(q.get('f'))localStorage.setItem('circuit-collision-flowers',q.get('f'));
 for(const p of (q.get('p')||'circuitcollision,mixnest,mixnestfm').split(',')){const f=document.createElement('iframe');f.style.width=w+'px';f.src='/'+p;
-f.onload=()=>setTimeout(()=>{const d=f.contentDocument.documentElement;o.textContent+=p+' content '+d.scrollWidth+' of '+f.clientWidth+' ('+[...f.contentDocument.querySelectorAll('body *')].filter(e=>!e.closest('svg,.speaker')&&e.getBoundingClientRect().right>f.clientWidth+1).map(e=>e.tagName+'.'+e.className).join()+') | ';if(q.get('full'))f.style.height=f.contentDocument.body.scrollHeight+'px'},900);document.body.append(f)}
+f.onload=()=>setTimeout(()=>{const d=f.contentDocument.documentElement;o.textContent+=p+' content '+d.scrollWidth+' of '+f.clientWidth+' ('+[...f.contentDocument.querySelectorAll('body *')].filter(e=>!e.closest('svg,.speaker')&&e.getBoundingClientRect().right>f.clientWidth+1).map(e=>e.tagName+'.'+e.className).join()+') | ';if(!q.get('full'))o.hidden=true;else f.style.height=f.contentDocument.body.scrollHeight+'px'},900);document.body.append(f)}
 </script>
