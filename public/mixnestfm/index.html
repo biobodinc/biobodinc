@@ -73,7 +73,7 @@
     .speaker::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, transparent 3.2px, var(--cone) 3.8px) center / 13px 13px; }
 
     .glass { padding: 16px 18px 18px; border-radius: 20px; background: var(--glass); color: var(--glass-ink); box-shadow: inset 0 5px 0 rgb(0 0 0 / .22); }
-    .scale { position: relative; height: 56px; margin-inline: 4px; }
+    .scale { position: relative; height: 56px; margin-inline: 16px; }
     .marks { position: absolute; inset: 0; display: flex; justify-content: space-between; font: 600 .875rem/1 var(--wide); }
     .marks span { width: 0; display: flex; justify-content: center; }
     .ticks { position: absolute; inset: 24px 0 auto; height: 20px; }
@@ -97,7 +97,7 @@
     .btn:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
     /* Under the radio */
-    .info { display: grid; gap: 44px clamp(32px, 6vw, 96px); flex: 1; padding: clamp(48px, 7vw, 88px) var(--side); background: var(--info); color: var(--info-ink); }
+    .info { display: grid; gap: 44px clamp(32px, 6vw, 96px); flex: 1; padding: clamp(48px, 7vw, 88px) max(var(--side), (100% - 1120px) / 2); background: var(--info); color: var(--info-ink); }
     main { flex: 1; display: flex; flex-direction: column; }
     h2 { font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.4rem); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; }
     .info p { max-width: 42ch; margin-top: 12px; }
